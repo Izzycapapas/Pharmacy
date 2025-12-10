@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appearance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; transition: all 0.3s ease; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .mobile-container { width: 375px; height: 812px; background: linear-gradient(180deg, #CAF0F8 0%, #90E0EF 100%); border-radius: 30px; border: 8px solid #333; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+        
+        .header { padding: 20px; display: flex; align-items: center; gap: 15px; }
+        .back-btn { width: 40px; height: 40px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #333; text-decoration: none; }
+        .page-title { font-size: 20px; font-weight: bold; color: #03045E; }
+        .content-area { padding: 20px; }
+        .section-label { font-size: 14px; font-weight: bold; color: #555; margin: 10px 0; }
+        
+        .theme-card { background: white; padding: 15px; border-radius: 15px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; cursor: pointer; border: 2px solid transparent; }
+        .theme-card.active { border-color: #0077B6; background: #f0f9ff; }
+        .theme-info { display: flex; align-items: center; gap: 10px; font-weight: bold; color: #333; }
+        .radio-circle { width: 20px; height: 20px; border: 2px solid #ccc; border-radius: 50%; }
+        .theme-card.active .radio-circle { background: #0077B6; border-color: #0077B6; }
+
+        /* Dark Mode Styling for THIS page */
+        body.dark-mode .mobile-container { background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important; }
+        body.dark-mode .theme-card { background: #1e293b; color: white; }
+        body.dark-mode .theme-info { color: white; }
+        body.dark-mode .page-title { color: white; }
+        body.dark-mode .section-label { color: #ccc; }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="header">
+            <a href="settings.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+            <div class="page-title">Appearance</div>
+        </div>
+        <div class="content-area">
+            <div class="section-label">THEME</div>
+            <div class="theme-card active" id="btn-light" onclick="setTheme('light')">
+                <div class="theme-info"><i class="fa-regular fa-sun"></i> Light Mode</div>
+                <div class="radio-circle"></div>
+            </div>
+            <div class="theme-card" id="btn-dark" onclick="setTheme('dark')">
+                <div class="theme-info"><i class="fa-solid fa-moon"></i> Dark Mode</div>
+                <div class="radio-circle"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check memory on load
+        if (localStorage.getItem('appTheme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('btn-dark').classList.add('active');
+            document.getElementById('btn-light').classList.remove('active');
+        }
+
+        function setTheme(mode) {
+            if (mode === 'dark') {
+                localStorage.setItem('appTheme', 'dark'); // SAVE 'dark'
+                document.body.classList.add('dark-mode');
+                document.getElementById('btn-dark').classList.add('active');
+                document.getElementById('btn-light').classList.remove('active');
+            } else {
+                localStorage.setItem('appTheme', 'light'); // SAVE 'light'
+                document.body.classList.remove('dark-mode');
+                document.getElementById('btn-light').classList.add('active');
+                document.getElementById('btn-dark').classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

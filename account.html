@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Info</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- General Styles --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+
+        /* Mobile Container */
+        .mobile-container {
+            width: 375px;
+            height: 812px;
+            background: linear-gradient(180deg, #CAF0F8 0%, #90E0EF 100%);
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: relative;
+            border: 8px solid #333;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Header --- */
+        .header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .back-btn {
+            font-size: 20px;
+            color: #333;
+            cursor: pointer;
+            text-decoration: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* --- Logo Section --- */
+        .logo-section {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            font-size: 70px;
+            color: #03045E;
+            margin-bottom: 10px;
+        }
+
+        .app-name {
+            font-family: 'Georgia', serif;
+            font-size: 32px;
+            font-weight: bold;
+            color: #03045E;
+        }
+
+        /* --- Form Container --- */
+        .form-container {
+            padding: 30px;
+            background-color: white;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            flex-grow: 1;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px 45px 15px 45px; /* Padding on both sides for icons */
+            border-radius: 15px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            font-size: 16px;
+            outline: none;
+        }
+
+        /* Left Icon (Lock/User) */
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #0077B6;
+        }
+
+        /* Right Icon (The Eye Toggle) - NEW! */
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* --- Save Button --- */
+        .save-btn {
+            background-color: #0077B6;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0, 119, 182, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        
+        <div class="header">
+            <a href="settings.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+        </div>
+
+        <div class="logo-section">
+            <div class="logo-icon">
+                <i class="fa-solid fa-hospital-user"></i>
+            </div>
+            <div class="app-name">GoPharma</div>
+        </div>
+
+        <div class="form-container">
+            
+            <div class="input-group">
+                <span class="label">Username</span>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" class="input-field" value="Juan_Pharmacist">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <span class="label">Password</span>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="myPassword" class="input-field" value="Password123">
+                    
+                    <i class="fa-solid fa-eye toggle-password" onclick="togglePassword(this)"></i>
+                </div>
+            </div>
+
+            <button class="save-btn" onclick="alert('Account Info Updated!')">
+                Save Changes
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+        function togglePassword(icon) {
+            // 1. Get the password input box
+            const passwordInput = document.getElementById("myPassword");
+
+            // 2. Check if it is currently hidden
+            if (passwordInput.type === "password") {
+                // Show it
+                passwordInput.type = "text";
+                // Change icon to 'eye-slash' (crossed out eye)
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                // Hide it again
+                passwordInput.type = "password";
+                // Change icon back to normal 'eye'
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+        }
+    </script>
+
+</body>
+</html>

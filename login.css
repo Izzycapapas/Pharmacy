@@ -1,0 +1,231 @@
+/* Mobile-first login page styling inspired by provided mockup */
+:root{--primary:#172554;--accent:#1e40af;--stroke:#7c3aed;--muted:#083344}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#b6f0ff,#a7e7ff);color:var(--primary)}
+.bg-wrap{position:fixed;inset:0;overflow:hidden}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.12) 1px, transparent 1px);background-size:36px 36px}
+.decor-shapes .plus{position:absolute;right:30px;top:140px;font-size:40px;color:rgba(255,255,255,0.55)}
+
+.center{position:relative;max-width:360px;margin:40px auto 24px;padding:20px;text-align:center}
+.brand-circle{width:180px;height:180px;border-radius:50%;margin:0 auto;background:rgba(255,255,255,0.95);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(2,6,23,0.12);border:4px solid rgba(28,78,252,0.07)}
+.brand-svg{width:120px;height:120px}
+.brand{font-size:28px;margin:16px 0 8px;color:var(--primary);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.buttons{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.btn{padding:12px 18px;border-radius:999px;border:none;font-weight:700;letter-spacing:1px;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,#1e3a8a,#3b82f6);color:#fff;box-shadow:0 6px 18px rgba(59,130,246,0.18);border:3px solid rgba(255,255,255,0.06)}
+.btn.secondary{background:transparent;color:#fff;border:3px solid rgba(29,78,216,0.18);box-shadow:inset 0 -4px 0 rgba(0,0,0,0.03)}
+.tag{font-family:Georgia,serif;font-size:12px;color:rgba(3,7,18,0.65);margin-top:22px}
+/* Pin tagline to bottom center of viewport */
+.tag{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;background:transparent;padding:4px 8px}
+
+/* small inline prompt below buttons */
+.main-toggle{color:rgba(255,255,255,0.95);margin-top:12px;font-weight:600}
+.main-toggle a{color:#ffffff;text-decoration:underline;text-underline-offset:6px;font-weight:800}
+.main-toggle a:hover{opacity:0.92}
+
+/* Modal (bottom sheet) */
+.modal{position:fixed;left:0;right:0;bottom:0;top:0;display:none;align-items:flex-end;background:linear-gradient(180deg,rgba(2,6,23,0.3),transparent)}
+.modal[aria-hidden="false"]{display:flex}
+.sheet{width:100%;max-width:420px;margin:0 auto;background:#fff;border-radius:16px 16px 0 0;padding:20px;box-shadow:0 -10px 30px rgba(2,6,23,0.12);}
+.close{position:absolute;right:18px;top:12px;border:0;background:transparent;font-size:18px}
+.sheet h2{margin:8px 0 14px;font-size:18px;color:var(--primary)}
+.lbl{display:block;font-size:13px;color:#6b7280;margin-bottom:10px}
+.lbl input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(15,23,42,0.06);margin-top:6px}
+.modal-submit{width:100%;margin-top:10px;background:var(--accent);color:#fff;border-radius:12px;padding:12px;font-weight:700}
+
+@media(min-width:420px){.center{margin-top:80px}}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #e0f7fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Mobile Container Simulation */
+.mobile-container {
+    width: 375px;
+    height: 812px;
+    background: linear-gradient(180deg, #caf0f8 0%, #90e0ef 100%);
+    border-radius: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Header Section --- */
+.header {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.logo-circle {
+    width: 50px;
+    height: 50px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo-cross {
+    color: #004aad;
+    font-size: 30px;
+}
+
+.app-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #003060;
+    text-decoration: underline;
+    text-decoration-color: #003060;
+}
+
+/* --- Content Area --- */
+.content {
+    padding: 0 20px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* --- Banner Section --- */
+.banner {
+    background-color: #dbeafe;
+    border: 2px solid #bfdbfe;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.banner-text h3 {
+    color: #1e40af;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.banner-text p {
+    font-size: 10px;
+    color: #555;
+    line-height: 1.4;
+}
+
+.banner-img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+/* --- Grid Menu Section --- */
+.grid-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 80px;
+}
+
+.menu-item {
+    background-color: white;
+    border: 2px solid #a5f3fc;
+    border-radius: 15px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.menu-item:hover {
+    transform: scale(1.02);
+}
+
+.icon-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-area i {
+    font-size: 40px;
+}
+
+/* Specific Icon Colors */
+.icon-pain { color: #7c3aed; }
+.icon-cough { color: #2563eb; }
+.icon-baby { color: #f472b6; }
+.icon-care { color: #dc2626; }
+
+.label-pill {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* --- Bottom Navigation --- */
+.bottom-nav {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background-color: white;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 1px solid #e0e0e0;
+}
+
+.nav-item {
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.nav-item.active {
+    background-color: #caf0f8;
+    border: 2px solid #000;
+}
+
+.nav-item:hover {
+    color: #004aad;
+}

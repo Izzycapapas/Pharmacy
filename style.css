@@ -1,0 +1,185 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    /* This background matches your browser window color */
+    background-color: #e0f7fa; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* The Mobile Screen Container */
+.mobile-container {
+    width: 375px;
+    height: 812px; /* iPhone size */
+    background: linear-gradient(180deg, #caf0f8 0%, #90e0ef 100%);
+    border-radius: 30px; /* Rounded corners like a phone */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header: Logo + Name */
+.header {
+    padding: 25px 20px 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.logo-circle {
+    width: 45px;
+    height: 45px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo-circle i {
+    color: #004aad;
+    font-size: 24px;
+}
+
+.app-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #003060;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+/* Scrollable Content Area */
+.content {
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* Blue Banner */
+.banner {
+    background-color: #dbeafe;
+    border: 1px solid #bfdbfe;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.banner-text h3 {
+    color: #1e40af;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.banner-text p {
+    font-size: 10px;
+    color: #555;
+    line-height: 1.3;
+}
+
+.banner-img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+/* 2x2 Grid */
+.grid-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding-bottom: 80px; /* Space for bottom nav */
+}
+
+.menu-item {
+    background-color: white;
+    border-radius: 15px;
+    height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.menu-item:hover {
+    transform: translateY(-3px);
+}
+
+/* Icons for categories */
+.icon-area i {
+    font-size: 40px;
+    margin-top: 10px;
+}
+
+/* Specific colors for icons */
+.icon-pain { color: #9333ea; }
+.icon-cough { color: #2563eb; }
+.icon-baby { color: #db2777; }
+.icon-care { color: #dc2626; }
+
+.label-pill {
+    width: 100%;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 5px 0;
+    color: #333;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background-color: white;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.nav-item {
+    font-size: 22px;
+    color: #555;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-item.active {
+    background-color: #caf0f8;
+    color: #000;
+    border: 2px solid #333;
+}
+
+.nav-item:hover {
+    color: #004aad;
+}

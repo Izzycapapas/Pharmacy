@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoPharma Inventory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- STANDARD STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; transition: all 0.3s ease; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+
+        .mobile-container {
+            width: 375px; height: 812px; background: linear-gradient(180deg, #CAF0F8 0%, #90E0EF 100%);
+            border-radius: 30px; border: 8px solid #333; overflow: hidden; position: relative;
+            display: flex; flex-direction: column;
+        }
+
+        .search-bar { background: white; border-radius: 20px; padding: 10px 15px; display: flex; align-items: center; margin: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .search-bar input { border: none; outline: none; width: 100%; margin-right: 10px; font-size: 14px; background: transparent; }
+        
+        /* FILTERS */
+        .filter-row { display: flex; gap: 5px; padding: 0 15px; margin-bottom: 15px; overflow-x: auto; }
+        .filter-row::-webkit-scrollbar { display: none; }
+        .filter-select {
+            background: white; border: none; border-radius: 15px; padding: 8px 10px; 
+            font-size: 11px; font-weight: bold; color: #333; cursor: pointer; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); outline: none; text-align: center; white-space: nowrap;
+        }
+
+        .inventory-card { background: white; margin: 0 15px; border-radius: 20px; padding: 15px; height: 520px; display: flex; flex-direction: column; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        
+        .table-header { display: grid; grid-template-columns: 2fr 1fr 1fr; background: #eee; padding: 10px 20px 10px 10px; border-radius: 8px; font-weight: bold; font-size: 13px; color: #333; margin-bottom: 10px; }
+        
+        .inventory-list { overflow-y: auto; flex-grow: 1; padding-right: 5px; }
+        .inventory-list::-webkit-scrollbar { width: 6px; }
+        .inventory-list::-webkit-scrollbar-thumb { background-color: rgba(0,0,0,0.2); border-radius: 10px; }
+
+        .inventory-item { display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 12px 10px; font-size: 12px; border-bottom: 1px solid #f0f0f0; align-items: center; cursor: pointer; }
+        .inventory-item:active { background-color: #f0f9ff; }
+
+        .item-details { display: flex; flex-direction: column; }
+        .item-subtext { font-size: 10px; color: #777; margin-top: 2px; font-style: italic; }
+
+        /* STATUS COLORS */
+        .status-good { color: green; font-weight: bold; }
+        .status-mod { color: orange; font-weight: bold; }
+        .status-low { color: red; font-weight: bold; }
+
+        /* EDIT BUTTON STYLES */
+        .action-col { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+        .edit-btn { 
+            background: #E0E0E0; color: #333; border: 1px solid #ccc; 
+            padding: 4px 8px; border-radius: 6px; font-size: 10px; 
+            cursor: pointer; font-weight: bold; z-index: 10;
+        }
+        .edit-btn:hover { background: #d0d0d0; }
+
+        .add-btn { background: #0077B6; color: white; border: none; width: 100%; padding: 12px; border-radius: 12px; margin-top: 10px; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
+
+        .bottom-nav { position: absolute; bottom: 20px; left: 20px; right: 20px; background: white; height: 60px; border-radius: 20px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .nav-item { font-size: 24px; color: #333; padding: 10px; cursor: pointer; }
+        .nav-item.active { background: #CAF0F8; color: #0077B6; border-radius: 12px; padding: 8px 15px; border: 2px solid #0077B6; }
+
+        /* MODAL STYLES */
+        .modal-overlay { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: white; padding: 25px; border-radius: 20px; width: 85%; box-shadow: 0 5px 15px rgba(0,0,0,0.3); animation: popUp 0.3s ease-out; text-align: center; max-height: 90%; overflow-y: auto; }
+        @keyframes popUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        .modal-label { display: block; text-align: left; font-size: 12px; font-weight: bold; color: #555; margin-bottom: 5px; margin-top: 10px; }
+        .modal-input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 10px; font-size: 14px; background: white; }
+        select.modal-input { color: #333; }
+        .modal-buttons { display: flex; gap: 10px; margin-top: 20px; }
+        .cancel-btn, .save-btn { flex: 1; padding: 10px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; }
+        .cancel-btn { background: #f0f0f0; color: #333; }
+        .save-btn { background: #0077B6; color: white; }
+        
+        /* Category Add Row */
+        .cat-row { display: flex; gap: 5px; }
+        .add-cat-btn { background: #0077B6; color: white; border: none; width: 40px; border-radius: 10px; font-size: 20px; cursor: pointer; }
+
+        .alert-icon { font-size: 40px; color: #D90429; margin-bottom: 10px; }
+        .alert-btn { background: #D90429; color: white; width: 100%; padding: 10px; border: none; border-radius: 10px; margin-top: 15px; cursor: pointer; font-weight: bold; }
+        .restock-icon { font-size: 40px; color: #0077B6; margin-bottom: 10px; }
+        .current-stock-display { font-size: 14px; color: #555; margin-bottom: 10px; }
+
+        /* DARK MODE */
+        body.dark-mode .mobile-container { background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important; }
+        body.dark-mode .search-bar, body.dark-mode .filter-select, body.dark-mode .inventory-card, body.dark-mode .modal-content, body.dark-mode .bottom-nav { 
+            background: #1e293b !important; border: 1px solid #334155 !important; box-shadow: 0 4px 6px rgba(0,0,0,0.5) !important; color: white !important; }
+        body.dark-mode .search-bar input, body.dark-mode .modal-input { color: white !important; background: #334155 !important; border: 1px solid #475569 !important; }
+        body.dark-mode .table-header { background: #334155 !important; color: #cbd5e1 !important; border-bottom: 1px solid #475569 !important; }
+        body.dark-mode .inventory-item { border-bottom: 1px solid #334155 !important; color: #e2e8f0; }
+        body.dark-mode .inventory-item:active { background-color: #334155; }
+        body.dark-mode .item-subtext { color: #94a3b8 !important; }
+        body.dark-mode .nav-item { color: #94a3b8 !important; }
+        body.dark-mode .nav-item.active { background: #334155 !important; color: #38bdf8 !important; border-color: #38bdf8 !important; }
+        body.dark-mode h3 { color: white !important; }
+        body.dark-mode .modal-label, body.dark-mode .current-stock-display { color: #ccc !important; }
+        body.dark-mode .inventory-list::-webkit-scrollbar-thumb { background-color: rgba(255,255,255,0.2); }
+        body.dark-mode .edit-btn { background: #334155; color: white; border-color: #475569; }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="search-bar">
+            <input type="text" id="searchInput" onkeyup="renderList()" placeholder="Search medicine">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div class="filter-row">
+            <select id="typeFilter" class="filter-select" onchange="renderList()">
+                <option value="All">Type</option>
+                <option value="Generic">Generic</option>
+                <option value="Non-Generic">Non-Generic</option>
+            </select>
+            <select id="catFilter" class="filter-select" onchange="renderList()">
+                <option value="All">Category</option>
+            </select>
+            <select id="statusFilter" class="filter-select" onchange="renderList()">
+                <option value="All">Status</option>
+                <option value="Low">Low</option>
+                <option value="Good">Good</option>
+            </select>
+        </div>
+
+        <div class="inventory-card">
+            <div class="table-header">
+                <div>Product</div><div style="text-align: center;">Stock</div><div style="text-align: right;">Status</div>
+            </div>
+            
+            <div class="inventory-list" id="inventoryList"></div>
+            
+            <button class="add-btn" onclick="openAddModal()"><i class="fa-solid fa-circle-plus"></i> Add Medicine</button>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="home.html" class="nav-item" style="text-decoration: none; color: inherit;"><i class="fa-solid fa-house"></i></a>
+            <a href="products.html" class="nav-item" style="text-decoration: none; color: inherit;"><i class="fa-solid fa-kit-medical"></i></a>
+            <div class="nav-item active"><i class="fa-solid fa-box-open"></i></div>
+            <a href="settings.html" class="nav-item" style="text-decoration: none; color: inherit;"><i class="fa-solid fa-gear"></i></a>
+        </div>
+
+        <div id="medicineModal" class="modal-overlay">
+            <div class="modal-content">
+                <h3 id="modalTitle">Add New Medicine</h3>
+                
+                <label class="modal-label">Medicine Name</label>
+                <input type="text" id="medName" placeholder="e.g. Bioflu" class="modal-input">
+                
+                <label class="modal-label">Type</label>
+                <select id="medType" class="modal-input">
+                    <option value="Generic">Generic</option>
+                    <option value="Non-Generic">Non-Generic</option>
+                </select>
+                
+                <label class="modal-label">Form</label>
+                <select id="medForm" class="modal-input">
+                    <option value="Tablet">Tablet</option>
+                    <option value="Capsule">Capsule</option>
+                    <option value="Syrup">Syrup</option>
+                    <option value="Ointment">Ointment</option>
+                    <option value="Drops">Drops</option>
+                    <option value="Inhaler">Inhaler</option>
+                    <option value="Injection">Injection</option>
+                </select>
+
+                <label class="modal-label">Category</label>
+                <div class="cat-row">
+                    <select id="medCat" class="modal-input"></select>
+                    <button class="add-cat-btn" onclick="addNewCategory()">+</button>
+                </div>
+                
+                <label class="modal-label">Price per Unit (₱)</label>
+                <input type="number" id="medPrice" placeholder="0.00" class="modal-input">
+
+                <label class="modal-label">Current Stock</label>
+                <input type="number" id="medStock" placeholder="0" class="modal-input">
+                
+                <div class="modal-buttons">
+                    <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+                    <button class="save-btn" onclick="saveMedicineData()">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="restockModal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="restock-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                <h3 id="restockTitle">Restock</h3>
+                <div class="current-stock-display">Current Stock: <span id="currentStockDisplay" style="font-weight: bold;">0</span></div>
+                <label class="modal-label">Add Quantity</label>
+                <input type="number" id="addStockQty" placeholder="0" class="modal-input">
+                <div class="modal-buttons">
+                    <button class="cancel-btn" onclick="closeRestock()">Cancel</button>
+                    <button class="save-btn" onclick="saveRestock()">Update</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="stockAlertModal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <h3>Stock Warning</h3>
+                <p id="alertMessage" style="color: #666; margin-top: 10px;"></p>
+                <button class="alert-btn" onclick="closeAlert()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATA
+        const defaultData = [
+            { name: "Amlodipine", type: "Generic", cat: "Antihypertensive", form: "Tablet", price: 5.00, stock: 50 },
+            { name: "Amoxicillin", type: "Generic", cat: "Antibiotics", form: "Capsule", price: 12.00, stock: 40 },
+            { name: "Cetirizine", type: "Generic", cat: "Antihistamine", form: "Tablet", price: 10.00, stock: 26 },
+            { name: "Clotrimazole", type: "Generic", cat: "Antifungal", form: "Ointment", price: 150.00, stock: 15 },
+            { name: "Ibuprofen", type: "Generic", cat: "Analgesic", form: "Tablet", price: 8.00, stock: 75 },
+            { name: "Loperamide", type: "Generic", cat: "Antidiarrheal", form: "Capsule", price: 6.00, stock: 22 },
+            { name: "Losartan", type: "Generic", cat: "Antihypertensive", form: "Tablet", price: 11.00, stock: 10 },
+            { name: "Mefenamic", type: "Non-Generic", cat: "Analgesic", form: "Capsule", price: 25.00, stock: 33 },
+            { name: "Omeprazole", type: "Non-Generic", cat: "Antacids", form: "Capsule", price: 30.00, stock: 10 },
+            { name: "Paracetamol", type: "Generic", cat: "Analgesic", form: "Tablet", price: 3.00, stock: 150 },
+            { name: "Ranitidine", type: "Non-Generic", cat: "Antacids", form: "Tablet", price: 18.00, stock: 25 }
+        ];
+        const defaultCategories = ["Analgesic", "Antibiotics", "Antihistamine", "Antihypertensive", "Antacids", "Antidiarrheal", "Antifungal", "Vitamins", "Supplements"];
+        
+        let inventoryData = [];
+        let categoryList = [];
+        let selectedIndex = -1; 
+        let isEditing = false; // Tracks if we are Adding or Editing
+
+        window.onload = function() {
+            if (localStorage.getItem('appTheme') === 'dark') document.body.classList.add('dark-mode');
+            
+            const savedData = localStorage.getItem('myInventory');
+            inventoryData = savedData ? JSON.parse(savedData) : defaultData;
+            if(!savedData) saveDataToMemory();
+            
+            const savedCats = localStorage.getItem('myCategories');
+            categoryList = savedCats ? JSON.parse(savedCats) : defaultCategories;
+            if(!savedCats) saveCategoriesToMemory();
+
+            populateCategoryDropdowns();
+            renderList();
+            checkLowStockAlerts();
+        };
+
+        function populateCategoryDropdowns() {
+            categoryList.sort();
+            const filterSelect = document.getElementById('catFilter');
+            filterSelect.innerHTML = `<option value="All">Category</option>`;
+            categoryList.forEach(cat => filterSelect.innerHTML += `<option value="${cat}">${cat}</option>`);
+            const modalSelect = document.getElementById('medCat');
+            modalSelect.innerHTML = `<option value="" disabled selected>Select Category</option>`;
+            categoryList.forEach(cat => modalSelect.innerHTML += `<option value="${cat}">${cat}</option>`);
+        }
+
+        function addNewCategory() {
+            const newCat = prompt("Enter new Category Name:");
+            if (newCat && newCat.trim() !== "") {
+                if (!categoryList.includes(newCat)) {
+                    categoryList.push(newCat);
+                    saveCategoriesToMemory();
+                    populateCategoryDropdowns();
+                    document.getElementById('medCat').value = newCat;
+                } else alert("Category already exists!");
+            }
+        }
+        function saveCategoriesToMemory() { localStorage.setItem('myCategories', JSON.stringify(categoryList)); }
+
+        function renderList() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const typeFilter = document.getElementById('typeFilter').value;
+            const catFilter = document.getElementById('catFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            const listContainer = document.getElementById('inventoryList');
+            listContainer.innerHTML = ""; 
+            inventoryData.sort((a, b) => a.name.localeCompare(b.name));
+
+            inventoryData.forEach((item, index) => {
+                const nameMatch = item.name.toLowerCase().includes(searchText);
+                let typeMatch = (typeFilter === "All" || item.type === typeFilter);
+                let catMatch = (catFilter === "All" || item.cat === catFilter);
+                let statusMatch = true;
+                if (statusFilter === "Low" && item.stock > 20) statusMatch = false;
+                if (statusFilter === "Good" && item.stock <= 20) statusMatch = false;
+
+                if (nameMatch && typeMatch && catMatch && statusMatch) {
+                    let statusText = "Good", statusClass = "status-good";
+                    if (item.stock <= 20) { statusText = "Low"; statusClass = "status-low"; }
+                    else if (item.stock <= 50) { statusText = "Moderate"; statusClass = "status-mod"; }
+
+                    const div = document.createElement('div');
+                    div.className = 'inventory-item';
+                    
+                    // Click the ROW to Restock
+                    div.onclick = () => openRestock(index); 
+                    
+                    // The HTML structure now includes an Edit Button
+                    // event.stopPropagation() prevents the row click (Restock) from firing when you click Edit
+                    div.innerHTML = `
+                        <div class="item-details"><span>${index + 1}. ${item.name}</span><span class="item-subtext">${item.type} - ${item.cat} (${item.form || 'N/A'})</span></div>
+                        <div style="text-align: center;" class="stock-val">${item.stock}</div>
+                        <div class="action-col">
+                            <span class="${statusClass}">${statusText}</span>
+                            <button class="edit-btn" onclick="openEdit(event, ${index})"><i class="fa-solid fa-pen"></i> Edit</button>
+                        </div>`;
+                    listContainer.appendChild(div);
+                }
+            });
+        }
+
+        function saveDataToMemory() { localStorage.setItem('myInventory', JSON.stringify(inventoryData)); }
+        
+        function closeAlert() { document.getElementById('stockAlertModal').style.display = 'none'; }
+        
+        // --- ADD MODE ---
+        function openAddModal() {
+            isEditing = false;
+            selectedIndex = -1;
+            document.getElementById('modalTitle').innerText = "Add New Medicine";
+            // Clear inputs
+            document.getElementById('medName').value = "";
+            document.getElementById('medType').value = "Generic";
+            document.getElementById('medForm').value = "Tablet";
+            document.getElementById('medCat').value = "";
+            document.getElementById('medPrice').value = "";
+            document.getElementById('medStock').value = "";
+            
+            document.getElementById('medicineModal').style.display = 'flex';
+        }
+
+        // --- EDIT MODE ---
+        function openEdit(event, index) {
+            event.stopPropagation(); // STOP the Restock popup from opening!
+            isEditing = true;
+            selectedIndex = index;
+            const item = inventoryData[index];
+
+            document.getElementById('modalTitle').innerText = "Edit Medicine";
+            
+            // Fill inputs
+            document.getElementById('medName').value = item.name;
+            document.getElementById('medType').value = item.type;
+            document.getElementById('medForm').value = item.form || "Tablet";
+            document.getElementById('medCat').value = item.cat;
+            document.getElementById('medPrice').value = item.price || "";
+            document.getElementById('medStock').value = item.stock;
+
+            document.getElementById('medicineModal').style.display = 'flex';
+        }
+
+        function closeModal() { document.getElementById('medicineModal').style.display = 'none'; }
+
+        // --- RESTOCK MODE ---
+        function openRestock(index) {
+            selectedIndex = index;
+            const item = inventoryData[index];
+            document.getElementById('restockTitle').innerText = "Restock " + item.name;
+            document.getElementById('currentStockDisplay').innerText = item.stock;
+            document.getElementById('addStockQty').value = "";
+            document.getElementById('restockModal').style.display = 'flex';
+        }
+        function closeRestock() { document.getElementById('restockModal').style.display = 'none'; selectedIndex = -1; }
+
+        // --- SAVE DATA (HANDLES BOTH ADD AND EDIT) ---
+        function saveMedicineData() {
+            const name = document.getElementById('medName').value;
+            const type = document.getElementById('medType').value;
+            const form = document.getElementById('medForm').value;
+            const cat = document.getElementById('medCat').value;
+            const price = parseFloat(document.getElementById('medPrice').value);
+            const stock = parseInt(document.getElementById('medStock').value);
+
+            if (!name || !type || !cat || !form || isNaN(price) || isNaN(stock)) { alert("Please fill all fields"); return; }
+
+            const newData = { name, type, cat, form, price, stock };
+
+            if (isEditing && selectedIndex !== -1) {
+                // UPDATE EXISTING
+                inventoryData[selectedIndex] = newData;
+                alert("Medicine Updated!");
+            } else {
+                // ADD NEW
+                inventoryData.push(newData);
+                alert("Medicine Added!");
+            }
+
+            saveDataToMemory(); 
+            renderList(); 
+            closeModal();
+        }
+
+        function saveRestock() {
+            if (selectedIndex === -1) return;
+            const qty = parseInt(document.getElementById('addStockQty').value);
+            if (isNaN(qty) || qty <= 0) { alert("Invalid quantity"); return; }
+            inventoryData[selectedIndex].stock += qty;
+            saveDataToMemory(); renderList(); closeRestock();
+        }
+
+        function checkLowStockAlerts() {
+            if (localStorage.getItem('stockAlerts') !== 'true') return;
+            let lowCount = inventoryData.filter(item => item.stock <= 20).length;
+            if (lowCount > 0) {
+                document.getElementById('alertMessage').innerText = `Warning: You have ${lowCount} items that are Low on Stock!`;
+                document.getElementById('stockAlertModal').style.display = 'flex';
+            }
+        }
+    </script>
+</body>
+</html>

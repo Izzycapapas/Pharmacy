@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoPharma Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Styles --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .mobile-container {
+            width: 375px; height: 812px; background: linear-gradient(180deg, #CAF0F8 0%, #90E0EF 100%);
+            border-radius: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); overflow: hidden;
+            position: relative; border: 8px solid #333; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 30px;
+        }
+        .logo-section { text-align: center; margin-bottom: 50px; }
+        .logo-icon { font-size: 80px; color: #03045E; margin-bottom: 10px; }
+        .app-name { font-family: 'Georgia', serif; font-size: 36px; font-weight: bold; color: #03045E; }
+        .tagline { color: #555; font-size: 14px; margin-top: 5px; }
+        .input-group { width: 100%; margin-bottom: 20px; }
+        .input-field { width: 100%; padding: 15px 20px; border-radius: 15px; border: none; outline: none; font-size: 16px; background-color: rgba(255, 255, 255, 0.9); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .login-btn { background-color: #0077B6; color: white; border: none; width: 100%; padding: 15px; border-radius: 15px; font-size: 18px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0, 119, 182, 0.3); margin-top: 10px; display: block; text-align: center; }
+        .login-btn:active { transform: scale(0.98); }
+        .forgot-pass { margin-top: 15px; color: #03045E; font-size: 14px; text-decoration: underline; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="logo-section">
+            <div class="logo-icon"><i class="fa-solid fa-hospital-user"></i></div>
+            <div class="app-name">GoPharma</div>
+            <div class="tagline">Your Pocket Pharmacy Manager</div>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="emailInput" class="input-field" placeholder="Username or Email">
+        </div>
+        
+        <div class="input-group">
+            <input type="password" id="passInput" class="input-field" placeholder="Password">
+        </div>
+
+        <button class="login-btn" onclick="checkPassword()">Sign In</button>
+
+        <div class="forgot-pass">Forgot Password?</div>
+    </div>
+
+    <script>
+        // 1. When the page loads, check if we have a saved password.
+        // If not, set the default to 'admin123'
+        if (!localStorage.getItem('realPassword')) {
+            localStorage.setItem('realPassword', 'admin123');
+        }
+
+        // 2. The function that runs when you click "Sign In"
+        function checkPassword() {
+            // Get what the user typed
+            const typedPassword = document.getElementById('passInput').value;
+            
+            // Get the REAL password from memory
+            const savedPassword = localStorage.getItem('realPassword');
+
+            // Compare them
+            if (typedPassword === savedPassword) {
+                // Correct! Go to Home.
+                window.location.href = "home.html";
+            } else {
+                // Wrong! Show alert.
+                alert("Incorrect Password! (Default is: admin123)");
+            }
+        }
+    </script>
+</body>
+</html>

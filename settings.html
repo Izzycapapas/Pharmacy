@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoPharma Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- UNIVERSAL RESPONSIVE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; transition: all 0.3s ease; }
+        
+        body { 
+            margin: 0; 
+            background-color: #f0f2f5; /* Desktop Background */
+            min-height: 100vh;
+        }
+
+        .mobile-container {
+            width: 100%; 
+            min-height: 100vh; /* Full screen on mobile */
+            /* Using the blue gradient background from your original design */
+            background: linear-gradient(180deg, #CAF0F8 0%, #90E0EF 100%);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding-bottom: 80px; /* Space for bottom nav */
+        }
+
+        /* --- DESKTOP TWEAKS (Triggers on computers/tablets) --- */
+        @media (min-width: 768px) {
+            /* This centers all major containers on desktop */
+            .settings-header, .settings-list, .signout-btn {
+                max-width: 600px; 
+                width: 100%;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+            /* Centers Nav Bar */
+            .bottom-nav {
+                max-width: 600px;
+                left: 50% !important;
+                transform: translateX(-50%);
+                bottom: 20px !important;
+                border-radius: 20px !important;
+            }
+        }
+
+        /* --- PAGE SPECIFIC STYLES --- */
+        .settings-header { 
+            font-size: 24px; 
+            font-weight: bold;
+            color: #03045E;
+            padding: 20px 20px 10px 20px;
+        }
+
+        /* SETTINGS LIST */
+        .settings-list { margin: 10px 20px; }
+        
+        .setting-item {
+            background: white; 
+            padding: 15px 20px; 
+            margin-bottom: 10px;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            font-size: 15px; 
+            font-weight: 500; 
+            color: #333;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+        .setting-item i.fa-angle-right { color: #aaa; }
+
+        /* SIGN OUT */
+        .signout-btn {
+            display: block; 
+            margin: 20px 20px; 
+            padding: 15px;
+            background: white; 
+            color: #D90429; 
+            text-align: center;
+            border-radius: 10px; 
+            font-weight: bold; 
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
+            text-decoration: none;
+        }
+
+        /* TOGGLE SWITCH STYLE */
+        .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 22px; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #0077B6; }
+        input:checked + .slider:before { transform: translateX(18px); }
+
+        /* BOTTOM NAV */
+        .bottom-nav { position: absolute; bottom: 20px; left: 20px; right: 20px; background: white; height: 60px; border-radius: 20px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .nav-item { font-size: 24px; color: #333; padding: 10px; cursor: pointer; }
+        .nav-item.active { background: #CAF0F8; color: #0077B6; border-radius: 12px; padding: 8px 15px; border: 2px solid #0077B6; }
+
+        /* DARK MODE */
+        body.dark-mode { background-color: #0f172a; }
+        body.dark-mode .mobile-container { background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important; }
+        body.dark-mode .settings-header { color: #e2e8f0; }
+        body.dark-mode .setting-item, body.dark-mode .signout-btn, body.dark-mode .bottom-nav { 
+            background: #1e293b !important; border: 1px solid #334155 !important; color: white !important; 
+        }
+        body.dark-mode .setting-item { color: white !important; }
+        body.dark-mode .setting-item i.fa-angle-right { color: #64748b !important; }
+        body.dark-mode .nav-item { color: #94a3b8 !important; }
+        body.dark-mode .nav-item.active { background: #334155 !important; color: #38bdf8 !important; border-color: #38bdf8 !important; }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="settings-header">GoPharma Settings</div>
+
+        <div class="settings-list">
+            
+            <div class="setting-item" onclick="alert('Navigating to Account Info...')">
+                <span>Account Info</span> <i class="fa-solid fa-angle-right"></i>
+            </div>
+            
+            <div class="setting-item" onclick="alert('Navigating to Notifications...')">
+                <span>Notifications</span> <i class="fa-solid fa-angle-right"></i>
+            </div>
+            
+            <div class="setting-item">
+                <span>Low Stock Alerts</span>
+                <label class="switch">
+                    <input type="checkbox" id="stockAlertToggle" onclick="toggleStockAlerts()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            
+            <div class="setting-item">
+                <span>Appearance (Dark Mode)</span>
+                <label class="switch">
+                    <input type="checkbox" id="darkModeToggle" onclick="toggleDarkMode()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            
+            <div class="setting-item" onclick="alert('Navigating to Change Password Screen...')">
+                <span>Change Password</span> <i class="fa-solid fa-angle-right"></i>
+            </div>
+            
+        </div>
+
+        <a href="login.html" class="signout-btn">
+            Sign Out
+        </a>
+
+        <div class="bottom-nav">
+            <a href="home.html" class="nav-item" style="text-decoration: none; color: inherit;"><i class="fa-solid fa-house"></i></a>
+            <a href="products.html" class="nav-item" style="text-decoration: none; color: inherit;"><i class="fa-solid fa-kit-medical"></i></a>
+            <a href="inventory.html" class="nav-item" style="text-decoration: none; color: inherit;"><i class="fa-solid fa-box-open"></i></a>
+            <div class="nav-item active"><i class="fa-solid fa-gear"></i></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Initialize Settings on Load
+        window.onload = function() {
+            // Check Dark Mode (Linked to Appearance toggle)
+            const isDark = localStorage.getItem('appTheme') === 'dark';
+            if (isDark) {
+                document.body.classList.add('dark-mode');
+                document.getElementById('darkModeToggle').checked = true;
+            }
+
+            // Check Stock Alerts (Linked to Low Stock Alerts toggle)
+            const alertsOn = localStorage.getItem('stockAlerts') === 'true';
+            document.getElementById('stockAlertToggle').checked = alertsOn;
+        }
+
+        // 2. Toggle Dark Mode (Appearance)
+        function toggleDarkMode() {
+            const toggle = document.getElementById('darkModeToggle');
+            if (toggle.checked) {
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('appTheme', 'dark');
+            } else {
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('appTheme', 'light');
+            }
+        }
+
+        // 3. Toggle Stock Alerts
+        function toggleStockAlerts() {
+            const toggle = document.getElementById('stockAlertToggle');
+            localStorage.setItem('stockAlerts', toggle.checked);
+            
+            if(toggle.checked) {
+                console.log("Stock alerts enabled! (Set in localStorage)");
+            }
+        }
+    </script>
+
+</body>
+</html>

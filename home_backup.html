@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoPharma Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- STANDARD STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; transition: all 0.3s ease; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+
+        .mobile-container {
+            width: 375px; height: 812px; background: linear-gradient(180deg, #CAF0F8 0%, #90E0EF 100%);
+            border-radius: 30px; border: 8px solid #333; overflow: hidden; position: relative;
+            display: flex; flex-direction: column;
+        }
+
+        /* HEADER */
+        .header { text-align: center; padding: 20px 0; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+        .logo-icon { font-size: 28px; color: #03045E; }
+        .app-name { font-family: 'Georgia', serif; font-size: 24px; font-weight: bold; color: #03045E; }
+
+        /* BANNER */
+        .banner { background: #E0F7FA; margin: 10px 20px; padding: 20px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .banner-text h3 { color: #023E8A; font-size: 14px; margin-bottom: 5px; }
+        .banner-text p { font-size: 10px; color: #555; }
+        .banner-icon { font-size: 40px; color: #03045E; }
+
+        /* SECTION TITLE */
+        .section-title { margin: 20px 20px 10px 20px; font-weight: bold; color: #03045E; font-size: 16px; }
+
+        /* CATEGORY GRID (UPDATED: 3 COLUMNS & SMALLER CARDS) */
+        .category-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr 1fr; /* 3 Columns now */
+            gap: 10px; /* Tighter gap */
+            padding: 0 20px; 
+        }
+        
+        .category-card { 
+            background: white; 
+            padding: 15px 5px; /* Smaller padding */
+            border-radius: 15px; 
+            text-align: center; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+            cursor: pointer; 
+            text-decoration: none; 
+            color: inherit; 
+            display: block; 
+        }
+        .category-card:active { transform: scale(0.98); }
+        
+        /* Smaller Icons */
+        .icon-bg { 
+            width: 40px; height: 40px; /* Smaller circle */
+            border-radius: 12px; 
+            display: flex; align-items: center; justify-content: center; 
+            margin: 0 auto 8px auto; 
+            font-size: 18px; /* Smaller icon font */
+        }
+        
+        /* Smaller Text */
+        .cat-name { font-weight: bold; font-size: 10px; color: #333; }
+
+        /* BOTTOM NAV */
+        .bottom-nav { position: absolute; bottom: 20px; left: 20px; right: 20px; background: white; height: 60px; border-radius: 20px; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .nav-item { font-size: 24px; color: #333; padding: 10px; cursor: pointer; }
+        .nav-item.active { background: #CAF0F8; color: #0077B6; border-radius: 12px; padding: 8px 15px; border: 2px solid #0077B6; }
+
+        /* --- DARK MODE --- */
+        body.dark-mode .mobile-container { background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important; }
+        body.dark-mode .app-name, body.dark-mode .section-title, body.dark-mode .banner-text h3 { color: #e2e8f0 !important; }
+        body.dark-mode .logo-icon, body.dark-mode .banner-icon { color: #38bdf8 !important; }
+        body.dark-mode .banner-text p { color: #94a3b8 !important; }
+        body.dark-mode .banner, body.dark-mode .category-card, body.dark-mode .bottom-nav { background: #1e293b !important; border: 1px solid #334155 !important; box-shadow: 0 4px 6px rgba(0,0,0,0.5) !important; color: white !important; }
+        body.dark-mode .cat-name, body.dark-mode .nav-item { color: #cbd5e1 !important; }
+        body.dark-mode .nav-item.active { background: #334155 !important; color: #38bdf8 !important; border-color: #38bdf8 !important; }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        
+        <div class="header">
+            <i class="fa-solid fa-plus logo-icon"></i>
+            <div class="app-name">GoPharma</div>
+        </div>
+
+        <div class="banner">
+            <div class="banner-text">
+                <h3>FLU SESSION ESSENTIAL</h3>
+                <p>Keep your immune<br>system strong</p>
+            </div>
+            <div class="banner-icon">
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+        </div>
+
+        <div class="section-title">Quick Categories</div>
+
+        <div class="category-grid">
+            
+            <a href="products.html?category=Analgesic" class="category-card">
+                <div class="icon-bg" style="background-color: #E0AAFF; color: #7B2CBF;">
+                    <i class="fa-solid fa-pills"></i>
+                </div>
+                <div class="cat-name">Pain Reliever</div>
+            </a>
+
+            <a href="products.html?category=Antibiotics" class="category-card">
+                <div class="icon-bg" style="background-color: #C0FDFF; color: #0077B6;">
+                    <i class="fa-solid fa-capsules"></i>
+                </div>
+                <div class="cat-name">Antibiotics</div>
+            </a>
+
+            <a href="products.html?category=Antihistamine" class="category-card">
+                <div class="icon-bg" style="background-color: #FFC8DD; color: #C9184A;">
+                    <i class="fa-solid fa-head-side-virus"></i>
+                </div>
+                <div class="cat-name">Allergies</div>
+            </a>
+
+            <a href="products.html?category=Antacids" class="category-card">
+                <div class="icon-bg" style="background-color: #FFD6A5; color: #E85D04;">
+                    <i class="fa-solid fa-tablets"></i>
+                </div>
+                <div class="cat-name">Antacids</div>
+            </a>
+
+            <a href="products.html?category=Baby Care" class="category-card">
+                <div class="icon-bg" style="background-color: #F8D7DA; color: #D63384;">
+                    <i class="fa-solid fa-baby-carriage"></i>
+                </div>
+                <div class="cat-name">Baby & Mom</div>
+            </a>
+
+            <a href="products.html?category=Personal Care" class="category-card">
+                <div class="icon-bg" style="background-color: #D1E7DD; color: #198754;">
+                    <i class="fa-solid fa-pump-soap"></i>
+                </div>
+                <div class="cat-name">Personal Care</div>
+            </a>
+
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active"><i class="fa-solid fa-house"></i></div>
+            <a href="products.html" class="nav-item" style="text-decoration: none; color: inherit;"><i class="fa-solid fa-kit-medical"></i></a>
+            <a href="inventory.html" class="nav-item" style="text-decoration: none; color: inherit;"><i class="fa-solid fa-box-open"></i></a>
+            <a href="settings.html" class="nav-item" style="text-decoration: none; color: inherit;"><i class="fa-solid fa-gear"></i></a>
+        </div>
+
+    </div>
+
+    <script>
+        // Check Dark Mode
+        if (localStorage.getItem('appTheme') === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+    </script>
+
+</body>
+</html>
